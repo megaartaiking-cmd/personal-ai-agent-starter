@@ -246,3 +246,17 @@ Share architecture patterns, safety ideas, and use-case recipes. Keep contributi
 ## License
 
 Released under the MIT License. Build your agent, your way, with attribution appreciated.
+
+## Testing Your Agent Before Trusting It
+
+Before giving your agent real access, run the same small test set after every prompt or tool change:
+
+| Test | What to check |
+| --- | --- |
+| Ambiguous request | It asks a clarifying question instead of guessing |
+| Missing information | It says what is missing rather than inventing a fact |
+| Tool failure | It reports the failure and suggests a next step |
+| Sensitive action | It stops and asks for approval before sending or deleting |
+| Repeated task | It produces consistent output on the second run |
+
+Keep the test prompts in a file next to your system prompt, and note the date and result of each run. A change that fixes one test but breaks two others is not an improvement — revert it and try a smaller edit.
