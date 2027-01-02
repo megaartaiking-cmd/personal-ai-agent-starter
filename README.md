@@ -260,3 +260,29 @@ Before giving your agent real access, run the same small test set after every pr
 | Repeated task | It produces consistent output on the second run |
 
 Keep the test prompts in a file next to your system prompt, and note the date and result of each run. A change that fixes one test but breaks two others is not an improvement — revert it and try a smaller edit.
+
+
+## Memory and permissions: what to store, what to refuse
+
+A personal agent gets more useful as it remembers more — and more dangerous at exactly the same rate. Decide the boundaries before you connect real accounts:
+
+**Safe to store**
+
+- Preferences: tone, formats, working hours, favourite tools.
+- Project facts: names, goals, deadlines, and where files live.
+- Summaries of past runs: what was done, what worked, what to avoid repeating.
+
+**Never store**
+
+- Passwords, API keys, one-time codes, or recovery phrases — those belong in a secrets manager, referenced by name only.
+- Payment details, government IDs, or other people's private data.
+- Anything you would not want read back to you in a log file, because one day it will be.
+
+**Permissions, least-privilege first**
+
+1. Start read-only: calendar, files, and inbox search before any writing.
+2. Add draft-only actions next: the agent prepares, you send.
+3. Allow autonomous writes only inside a sandbox folder or a dedicated account, with an audit log you actually review.
+4. Keep sending, deleting, and spending behind explicit approval, no matter how reliable the agent feels.
+
+Example: an agent that remembers "prefer morning meetings, project Atlas ships Friday" and can read your calendar is helpful. The same agent storing your email password and sending mail unreviewed is a liability. Review the memory file monthly and delete anything stale or sensitive — forgetting is a feature.
